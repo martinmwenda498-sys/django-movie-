@@ -1,0 +1,30 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/movies/">Movies</a> |
+        <a href="/about/">About</a>
+    </nav>
+
+    <h1>Movie Collection</h1>
+
+    <ul>
+        {% for movie in movies %}
+            <li>
+                {{ movie.title }}
+                ({{ movie.year }})
+                - {{ movie.genre }}
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
